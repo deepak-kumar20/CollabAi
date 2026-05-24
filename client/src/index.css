@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================================================
+   ATELIER — design system for CollabAI
+   Editorial: cream paper + warm ink + marigold accent.
+   ======================================================================== */
+
+@layer base {
+  :root {
+    --ink: 12 9 7;
+    --ink-800: 22 20 18;
+    --ink-700: 31 29 26;
+    --ink-600: 44 42 37;
+    --cream: 251 248 241;
+    --cream-deep: 245 239 226;
+    --marigold: 230 164 22;
+    --marigold-deep: 201 138 13;
+    --vermillion: 220 58 43;
+  }
+
+  html, body, #root { height: 100%; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11', 'calt';
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(230,164,22,0.10), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(220,58,43,0.05), transparent 60%),
+      rgb(var(--cream));
+    color: rgb(var(--ink));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Selection — marigold marker under ink */
+  ::selection {
+    background: rgb(230 164 22 / 0.45);
+    color: rgb(var(--ink));
+  }
+
+  /* Custom scrollbar — slim, ink, almost invisible until hover */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(12, 9, 7, 0.10);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(12, 9, 7, 0.22);
+    background-clip: padding-box;
+  }
+
+  /* Headlines feel like editorial lockups */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: 'opsz' 144;
+    letter-spacing: -0.02em;
+  }
+
+  /* Deeper paper — for elevated content surfaces (docs, modals) */
+  .paper {
+    background: rgb(var(--cream-deep));
+    color: rgb(var(--ink));
+    background-image:
+      url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.08 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 200px;
+  }
+
+  /* Bone — slightly off-white panel surface (sidebar / quiet card) */
+  .bone {
+    background: #ffffff;
+  }
+
+  a.eyebrow { @apply font-mono tracking-[0.12em] uppercase; }
+}
+
+@layer components {
+  /* ====== BUTTONS ====== */
+  .btn-base {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium
+           transition-all duration-200 ease-out
+           disabled:opacity-40 disabled:cursor-not-allowed
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50;
+  }
+
+  /* Primary — marigold, like a press-on letter */
+  .btn-primary {
+    @apply btn-base bg-marigold-400 text-ink-900 hover:bg-marigold-300 active:bg-marigold-500;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  /* Secondary — ink-on-cream ghost */
+  .btn-secondary {
+    @apply btn-base border border-ink-900/12 bg-white/60 text-ink-900 hover:bg-white hover:border-ink-900/22;
+  }
+
+  /* Ghost — text only */
+  .btn-ghost {
+    @apply btn-base text-ink-600 hover:text-ink-900 hover:bg-ink-900/[0.04];
+  }
+
+  /* Ink button — strong CTA on light surfaces */
+  .btn-ink {
+    @apply btn-base bg-ink-900 text-cream-50 hover:bg-ink-800;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  }
+
+  /* ====== INPUTS ====== */
+  .field {
+    @apply w-full bg-transparent text-ink-900 placeholder:text-ink-400
+           border-b border-ink-900/15 px-0 py-2.5 text-base
+           outline-none transition-colors
+           focus:border-marigold-500;
+  }
+
+  .field-paper {
+    @apply w-full bg-transparent text-ink-900 placeholder:text-ink-400
+           border-b border-ink-900/20 px-0 py-2.5 text-base
+           outline-none transition-colors
+           focus:border-marigold-500;
+  }
+
+  .label {
+    @apply mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-500;
+  }
+
+  .label-paper {
+    @apply mb-1.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-500;
+  }
+
+  /* ====== SURFACES ====== */
+  /* Folio — the default light card. Border, not shadow. */
+  .folio {
+    @apply border border-ink-900/10 bg-white/60 backdrop-blur-sm;
+  }
+
+  .folio-hover {
+    @apply transition-colors hover:bg-white hover:border-ink-900/18;
+  }
+
+  /* ====== EDITORIAL DETAILS ====== */
+  .eyebrow {
+    @apply font-mono text-[10px] uppercase tracking-[0.12em] text-ink-500;
+  }
+
+  .eyebrow-paper {
+    @apply font-mono text-[10px] uppercase tracking-[0.12em] text-ink-500;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em]
+           border border-ink-900/12 text-ink-600;
+  }
+
+  .rule {
+    @apply h-px w-full bg-ink-900/10;
+  }
+  .rule-paper {
+    @apply h-px w-full bg-ink-900/15;
+  }
+
+  /* Live dot — pulsing vermillion */
+  .live-dot {
+    @apply relative inline-flex h-1.5 w-1.5 rounded-full bg-vermillion-500;
+  }
+  .live-dot::after {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-vermillion-500 animate-pulse-dot;
+  }
+
+  /* Number prefix — for editorial section markers */
+  .numeral {
+    @apply font-mono text-[10px] text-ink-400 tabular-nums;
+  }
+}
+
+@layer utilities {
+  /* Letterpress text-shadow for headlines on cream */
+  .letterpress {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  /* Faint grain overlay — apply to a positioned element */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 200px;
+    opacity: 0.6;
+    mix-blend-mode: multiply;
+  }
+
+  /* Marker-style underline (marigold) for accent words */
+  .marker {
+    background: linear-gradient(180deg, transparent 62%, rgba(230, 164, 22, 0.45) 62%, rgba(230, 164, 22, 0.45) 88%, transparent 88%);
+    padding: 0 0.05em;
+  }
+
+  /* Stretched serif italic — wonky setting for one-letter flourishes */
+  .wonky {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-variation-settings: 'opsz' 144, 'SOFT' 50, 'WONK' 1;
+  }
+}
+
+/* ========================================================================
+   Tiptap / prose styles — the editor surface keeps its paper aesthetic.
+   ======================================================================== */
+
+.tiptap-paper .ProseMirror {
+  outline: none;
+  color: rgb(var(--ink));
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'opsz' 14, 'SOFT' 0, 'WONK' 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.tiptap-paper .ProseMirror h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 1.4em 0 0.4em;
+}
+.tiptap-paper .ProseMirror h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 1.2em 0 0.4em;
+}
+.tiptap-paper .ProseMirror h3 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 1em 0 0.3em;
+}
+.tiptap-paper .ProseMirror p { margin: 0.7em 0; }
+.tiptap-paper .ProseMirror ul,
+.tiptap-paper .ProseMirror ol { padding-left: 1.4em; margin: 0.6em 0; }
+.tiptap-paper .ProseMirror li { margin: 0.2em 0; }
+.tiptap-paper .ProseMirror blockquote {
+  border-left: 2px solid rgba(12, 9, 7, 0.4);
+  padding-left: 1em;
+  font-style: italic;
+  color: rgba(12, 9, 7, 0.75);
+  margin: 1em 0;
+}
+.tiptap-paper .ProseMirror code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875em;
+  background: rgba(12, 9, 7, 0.08);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.tiptap-paper .ProseMirror pre {
+  background: rgb(var(--ink));
+  color: rgb(var(--cream));
+  padding: 1em 1.2em;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  line-height: 1.6;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+.tiptap-paper .ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.tiptap-paper .ProseMirror a {
+  color: rgb(var(--ink));
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--marigold));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.tiptap-paper .ProseMirror strong { font-weight: 700; }
+.tiptap-paper .ProseMirror em {
+  font-style: italic;
+  font-variation-settings: 'opsz' 14, 'SOFT' 100, 'WONK' 1;
+}
+.tiptap-paper .ProseMirror p.is-editor-empty:first-child::before {
+  color: rgba(12, 9, 7, 0.35);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  font-style: italic;
+}
+
+/* Collaboration cursors */
+.collaboration-cursor__caret {
+  border-left: 2px solid;
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+}
+.collaboration-cursor__label {
+  border-radius: 0 4px 4px 0;
+  color: rgb(var(--cream));
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  left: -1px;
+  line-height: 1;
+  padding: 3px 6px;
+  position: absolute;
+  top: -1.6em;
+  user-select: none;
+  white-space: nowrap;
+}
